@@ -1,0 +1,81 @@
+.method-section {
+  background: var(--surface-0);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(2.25rem, 4vw, 4rem);
+  border-bottom: 1px solid var(--border-default);
+}
+.method-inner { width: var(--feature-width); margin: auto; }
+.method-heading { position: relative; max-width: none; margin-bottom: 1rem; }
+.method-intro {
+  text-align: center;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 52rem;
+  margin: 0 auto 2rem;
+  font-size: clamp(1.0625rem, 1.7vw, 1.3125rem);
+}
+.method-intro p { margin: 0; text-wrap: balance; }
+.method-intro p + p { margin-top: 0.4em; }
+/* Wrap at phrase boundaries first, allowing longer phrases to reflow at high zoom. */
+.method-intro span {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.method-intro strong { color: var(--text-primary); }
+.method-toggle {
+  position: absolute;
+  right: 1%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid #dce1e7;
+  border-radius: 50%;
+  background: white;
+  color: #45515f;
+  fill: currentColor;
+  padding: 0.625rem;
+  cursor: pointer;
+}
+.method-toggle:hover, .method-toggle:focus-visible {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+.method-toggle.paused .pause, .method-toggle:not(.paused) .play { display: none; }
+.method-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.method-panel {
+  position: relative;
+  aspect-ratio: 1080 / 760;
+  container-type: inline-size;
+}
+.method-panel canvas, .method-panel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.method-panel svg {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-size: 27px;
+  letter-spacing: 0;
+  fill: var(--text-primary);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.method-name { font-family: var(--font-display); font-size: 53px; font-weight: 520; letter-spacing: 0; }
+.method-subtitle { font-size: 31px; fill: var(--text-secondary); }
+.method-time { font-size: 45px; }
+.method-time tspan { font-weight: 700; }
+.method-steps { opacity: 0; }
+.method-panel.ready .method-steps { opacity: 1; }
+@media (max-width: 960px) {
+  .method-panels { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .method-inner { max-width: 43rem; }
+}
+@container (max-width: 560px) {
+  .method-panel svg { font-size: 33px; }
+  .method-subtitle { font-size: 36px; }
+  .method-name { font-size: 58px; }
+  .method-time { font-size: 48px; }
+  .method-panel [data-step="render"] { font-size: 29px; }
+}

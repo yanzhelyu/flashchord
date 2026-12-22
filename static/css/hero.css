@@ -1,0 +1,108 @@
+body, main { background: #05080c; }
+.hero-video { object-fit: cover; }
+.hero-scrim {
+  background: linear-gradient(180deg, #060f1a66, #050b15ad 45%, #050b158f 72%, #050b15b8);
+}
+.hero-section.is-static .hero-scrim { opacity: 1; }
+.hero-content {
+  width: min(94%, 88rem);
+  padding: 4rem 0;
+  text-shadow: 0 2px 16px #0005;
+}
+.hero-content h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.25vw, 4rem);
+  line-height: 1.12;
+  font-weight: 520;
+  letter-spacing: 0;
+}
+.hero-content h1 span { color: #bbdeff; }
+.conference {
+  margin: clamp(1.25rem, 3.2vh, 2rem) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.3;
+  font-weight: 520;
+  letter-spacing: 0.055em;
+  color: #bbdeff;
+}
+.hero-authors, .hero-affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 1.25em;
+  row-gap: 0.25rem;
+}
+.hero-authors { font-size: clamp(1.125rem, 1.65vw, 1.5rem); margin-top: 1.25rem; }
+.hero-authors a {
+  white-space: nowrap;
+  text-underline-offset: 0.23em;
+  text-decoration-color: #bbdeffad;
+  text-decoration-thickness: 1px;
+}
+.hero-authors a:hover, .hero-authors a:focus-visible {
+  color: #bbdeff;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+.hero-authors sup, .hero-affiliations sup { color: #bbdeff; line-height: 0; }
+.hero-affiliations {
+  margin-top: 0.8rem;
+  font-size: clamp(0.9375rem, 1.17vw, 1.125rem);
+  color: #f0f4fa;
+  font-weight: 450;
+  text-wrap: balance;
+}
+.hero-affiliations sup { margin-right: 0.22em; }
+.hero-actions { text-shadow: none; }
+.hero-action:disabled {
+  cursor: default;
+  opacity: 1;
+  transform: none;
+  -webkit-text-fill-color: currentColor;
+}
+.hero-action:disabled:not(.is-primary) { background: rgba(255, 255, 255, 0.14); }
+.hero-action.is-primary:disabled { background: #2088e0; }
+.hero-authors a:focus-visible, .hero-action:focus-visible {
+  outline: 2px solid #bbdeff;
+  outline-offset: 5px;
+}
+.scroll-cue { border: 0; background: none; padding: 10px; cursor: pointer; }
+.scroll-cue[hidden] { display: none; }
+.video-toggle { position: absolute; right: 24px; bottom: 24px; z-index: 4; padding: 8px 13px; border: 1px solid #ffffff55; border-radius: 8px; background: #05080c85; color: #fff; font: 500 0.875rem var(--font-sans); cursor: pointer; }
+.video-toggle:hover { background: #05080c99; }
+.video-toggle:focus-visible, .scroll-cue:focus-visible { outline: 2px solid #bcd7ff; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .hero-content { width: calc(100% - 32px); padding: 3rem 0 5rem; }
+  .hero-content h1 { font-size: clamp(1.5rem, 7.4vw, 2.375rem); }
+  .hero-authors { column-gap: 0.95em; font-size: 1.0625rem; }
+  .hero-affiliations { flex-direction: column; align-items: center; line-height: 1.4; }
+  .hero-actions { margin-top: 1.5rem; gap: 0.5rem; }
+  .hero-action { padding: 0 0.875rem; }
+  .video-toggle { right: 16px; bottom: 20px; }
+}
+@media (max-height: 700px) and (max-width: 480px) {
+  .hero-content { padding: 1rem 0 4rem; }
+  .hero-content h1 { font-size: clamp(1.375rem, 6.6vw, 1.75rem); }
+  .conference, .hero-authors, .hero-actions { margin-top: 0.75rem; }
+  .hero-authors { font-size: 1rem; line-height: 1.35; }
+  .hero-affiliations { margin-top: 0.5rem; font-size: 0.875rem; }
+  .video-toggle { bottom: 12px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-content { padding: 0.75rem 0 3.75rem; }
+  .hero-content h1 { font-size: clamp(1.5rem, 3.6vw, 2rem); }
+  .conference, .hero-authors, .hero-actions { margin-top: 0.75rem; }
+  .hero-authors { font-size: 1rem; }
+  .hero-affiliations { font-size: 0.875rem; flex-direction: row; margin-top: 0.5rem; }
+  .video-toggle { bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-section { min-height: 100vh; min-height: 100svh; }
+  .scroll-cue { display: none; }
+}
+@media (scripting: none) {
+  .hero-section { min-height: 100vh; min-height: 100svh; }
+  .scroll-cue, .video-toggle { display: none; }
+}

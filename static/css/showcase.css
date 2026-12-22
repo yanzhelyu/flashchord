@@ -1,0 +1,55 @@
+.showcase-intro {
+  margin: 0;
+  padding: clamp(1.5rem, 4svh, 3rem) max(1.25rem, (100% - 54rem) / 2) clamp(0.75rem, 2svh, 2rem);
+  background: var(--surface-0);
+  color: var(--text-secondary);
+  font-size: clamp(1.125rem, 1.8vw, 1.625rem);
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+}
+.showcase-intro strong { color: var(--text-primary); white-space: nowrap; }
+.showcase {
+  padding: 0 0 1rem;
+  background: var(--surface-0);
+  border-bottom: 1px solid var(--border-default);
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(var(--feature-width), 152svh);
+  margin: auto;
+}
+.showcase-grid video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: white;
+}
+.showcase-grid.awaiting-drop video { opacity: 0; }
+.showcase-controls:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.showcase-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid #dce1e7;
+  background: white;
+  color: #45515f;
+  cursor: pointer;
+}
+.showcase-controls button:hover, .showcase-controls button:focus-visible {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+.showcase-toggle .pause, .showcase-toggle.playing .play { display: none; }
+.showcase-toggle.playing .pause { display: inline; }
+@media (max-width: 680px) and (orientation: portrait) {
+  .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

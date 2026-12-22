@@ -1,0 +1,697 @@
+{
+  "methods": [
+    {
+      "id": "chord",
+      "label": "CHORD",
+      "ours": false
+    },
+    {
+      "id": "animate-any-mesh",
+      "label": "AnimateAnyMesh",
+      "ours": false
+    },
+    {
+      "id": "agent",
+      "label": "Agent Scene Animation (GPT-6)",
+      "ours": false
+    },
+    {
+      "id": "uniworld",
+      "label": "UniWorld-View",
+      "ours": false
+    },
+    {
+      "id": "flashchord",
+      "label": "FlashCHORD (ours)",
+      "ours": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01_sandbag_trampoline",
+      "label": "Sandbag & trampoline",
+      "prompt": "A sandbag falls onto a trampoline and bounces back up.",
+      "views": [
+        1,
+        2
+      ],
+      "videos": {
+        "chord": {
+          "1": {
+            "src": "./static/comparisons/videos/chord_01_sandbag_trampoline_v1.mp4",
+            "poster": "./static/comparisons/posters/chord_01_sandbag_trampoline_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "0c7f55ff84a46fe715a7f5057d51dc9cca01833befbb775cfe71d5be3506a647"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/chord_01_sandbag_trampoline_v2.mp4",
+            "poster": "./static/comparisons/posters/chord_01_sandbag_trampoline_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "a10b0d2624958f5ffd6ea8ddd45cbc06a77539d1317423eaa6444ba5f4a70529"
+          }
+        },
+        "animate-any-mesh": {
+          "1": {
+            "src": "./static/comparisons/videos/animate-any-mesh_01_sandbag_trampoline_v1.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_01_sandbag_trampoline_v1.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "6219f9dce48a44cd856b189b8938a245b59306ef8b9215671d0c1d5ef79f54c6"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/animate-any-mesh_01_sandbag_trampoline_v2.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_01_sandbag_trampoline_v2.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "2619bf22975f5ef6c9c38f7e2e86172b3aa964f5247d6aa05a2f56a546cb7b9a"
+          }
+        },
+        "agent": {
+          "1": {
+            "src": "./static/comparisons/videos/agent_01_sandbag_trampoline_v1.mp4",
+            "poster": "./static/comparisons/posters/agent_01_sandbag_trampoline_v1.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "af9e910f04ba195c455a1676c066d3c50d3b5786f60a9c913a291ad2e95f7f20"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/agent_01_sandbag_trampoline_v2.mp4",
+            "poster": "./static/comparisons/posters/agent_01_sandbag_trampoline_v2.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "2d4646c07fdbe457c0297e3da8c082ccbc15eaa05543716cd05c35dffba0e244"
+          }
+        },
+        "uniworld": {
+          "1": {
+            "src": "./static/comparisons/videos/uniworld_01_sandbag_trampoline_v1.mp4",
+            "poster": "./static/comparisons/posters/uniworld_01_sandbag_trampoline_v1.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "5c56407818c452cf4e153802fb28ec76ce91c5876d43cab88e001b3a3c99897d"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/uniworld_01_sandbag_trampoline_v2.mp4",
+            "poster": "./static/comparisons/posters/uniworld_01_sandbag_trampoline_v2.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "6ff4b3e74f0a48411907a0fdd891b4dd4c5c1432c2f6c7d70c52ddfeb0eba79b"
+          }
+        },
+        "flashchord": {
+          "1": {
+            "src": "./static/comparisons/videos/flashchord_01_sandbag_trampoline_v1.mp4",
+            "poster": "./static/comparisons/posters/flashchord_01_sandbag_trampoline_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "453a06c7ae3b25b1824510d1e8877f69f2dc8b05bb6d13ead6e4a4f6873a7696"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/flashchord_01_sandbag_trampoline_v2.mp4",
+            "poster": "./static/comparisons/posters/flashchord_01_sandbag_trampoline_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "1136f8a7c3a07ea7dd35e69642a5192d4af6dfbdf48089ed8f3e0560b3006a98"
+          }
+        }
+      }
+    },
+    {
+      "id": "02_rocking_chair",
+      "label": "Sit & rock",
+      "prompt": "A man sits in a rocking chair and leans back.",
+      "views": [
+        1,
+        2
+      ],
+      "videos": {
+        "chord": {
+          "1": {
+            "src": "./static/comparisons/videos/chord_02_rocking_chair_v1.mp4",
+            "poster": "./static/comparisons/posters/chord_02_rocking_chair_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "8e81c07f10765286d3de43a24dfac919cc9177da294b54c6e33690cccde41e62"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/chord_02_rocking_chair_v2.mp4",
+            "poster": "./static/comparisons/posters/chord_02_rocking_chair_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "e90d1992f9aa1fb53d2a8f1f5f42ecc1b2751e37db50b5e2ec64c83fda9c853e"
+          }
+        },
+        "animate-any-mesh": {
+          "1": {
+            "src": "./static/comparisons/videos/animate-any-mesh_02_rocking_chair_v1.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_02_rocking_chair_v1.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "144c543786090bace9a488ca950a4acc6ba60f355dbcccc03b0f13b71fbe93a4"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/animate-any-mesh_02_rocking_chair_v2.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_02_rocking_chair_v2.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "a29e9658b4f96d92688d5aa99e5debe7d12b76729c41ce7358840de6b726e5b8"
+          }
+        },
+        "agent": {
+          "1": {
+            "src": "./static/comparisons/videos/agent_02_rocking_chair_v1.mp4",
+            "poster": "./static/comparisons/posters/agent_02_rocking_chair_v1.jpg",
+            "duration": 5.75,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "dd461f1683bbe617df3ebd2299453cd77fbe345ad0c5c037e868e37c977939ab"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/agent_02_rocking_chair_v2.mp4",
+            "poster": "./static/comparisons/posters/agent_02_rocking_chair_v2.jpg",
+            "duration": 5.75,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "3a83ade0adc196ddc4dcb72ef9d88163413209d93e09cccf26f22d8d011d060e"
+          }
+        },
+        "uniworld": {
+          "1": {
+            "src": "./static/comparisons/videos/uniworld_02_rocking_chair_v1.mp4",
+            "poster": "./static/comparisons/posters/uniworld_02_rocking_chair_v1.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "009913083141d78532bc9cf96c66eb571f080b560be3a825020292ff2a559a62"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/uniworld_02_rocking_chair_v2.mp4",
+            "poster": "./static/comparisons/posters/uniworld_02_rocking_chair_v2.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "ed1082c57b8a16ad1248678a11826e80b971dd127c99c1bed27dc9ec42ef0b75"
+          }
+        },
+        "flashchord": {
+          "1": {
+            "src": "./static/comparisons/videos/flashchord_02_rocking_chair_v1.mp4",
+            "poster": "./static/comparisons/posters/flashchord_02_rocking_chair_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "3913216d2b5a5427a5dd7302de3ee98efd7a7b47d171e94a96c9be639f3b7ddc"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/flashchord_02_rocking_chair_v2.mp4",
+            "poster": "./static/comparisons/posters/flashchord_02_rocking_chair_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "3d6377d2d44e09b59a2d066c96dfaf1640df71ca439de868a6e7a5eb033d1858"
+          }
+        }
+      }
+    },
+    {
+      "id": "03_high_five",
+      "label": "High five",
+      "prompt": "Two men high-five each other.",
+      "views": [
+        1,
+        2
+      ],
+      "videos": {
+        "chord": {
+          "1": {
+            "src": "./static/comparisons/videos/chord_03_high_five_v1.mp4",
+            "poster": "./static/comparisons/posters/chord_03_high_five_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "5e302f503b5d1ac47dfde8596577317d139ae13456d4e2b4fdf106d99d59a288"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/chord_03_high_five_v2.mp4",
+            "poster": "./static/comparisons/posters/chord_03_high_five_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "2c129469e8530daf123a0921e7583179d0a258fcfbdc975bb8d7288fd90eda0d"
+          }
+        },
+        "animate-any-mesh": {
+          "1": {
+            "src": "./static/comparisons/videos/animate-any-mesh_03_high_five_v1.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_03_high_five_v1.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "08bcc2d2d5fbcf888d2c262bfa37b5caccb9ee1d000ff32d629eaf8095055bef"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/animate-any-mesh_03_high_five_v2.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_03_high_five_v2.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "a4defedca2d0dac0588f3dc94dfc4731428f201b8fd5e2a4ab9e594a13f57393"
+          }
+        },
+        "agent": {
+          "1": {
+            "src": "./static/comparisons/videos/agent_03_high_five_v1.mp4",
+            "poster": "./static/comparisons/posters/agent_03_high_five_v1.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "27e38a08f1c44545e71839499cf2a9c630bcc3161ecc87166fde536b75b74e09"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/agent_03_high_five_v2.mp4",
+            "poster": "./static/comparisons/posters/agent_03_high_five_v2.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "933eceac45925fc9d90375bc6b2d63976fd3f2f9751a992d796219dec7b87dc2"
+          }
+        },
+        "uniworld": {
+          "1": {
+            "src": "./static/comparisons/videos/uniworld_03_high_five_v1.mp4",
+            "poster": "./static/comparisons/posters/uniworld_03_high_five_v1.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "8e0fb03d872939cb43a61a9ee846e4cb7084c30dafc93a745909b86bcade8249"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/uniworld_03_high_five_v2.mp4",
+            "poster": "./static/comparisons/posters/uniworld_03_high_five_v2.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "ae432fd266d0dee25ad5ad3e410466475c6ec291e5e3f94cd7ce743eb9452247"
+          }
+        },
+        "flashchord": {
+          "1": {
+            "src": "./static/comparisons/videos/flashchord_03_high_five_v1.mp4",
+            "poster": "./static/comparisons/posters/flashchord_03_high_five_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "eb6c5fe5db2cefc27d5d485d04e77904df929d656348b1780210c837be512c81"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/flashchord_03_high_five_v2.mp4",
+            "poster": "./static/comparisons/posters/flashchord_03_high_five_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "60ce1f6f3aa20654f03298e9af5c82f38b7b0cedff99fb23dca123b3f5e51631"
+          }
+        }
+      }
+    },
+    {
+      "id": "04_cat_cushion",
+      "label": "Cat raises cushion",
+      "prompt": "A cat lifts a cushion with its front paws.",
+      "views": [
+        1,
+        2
+      ],
+      "videos": {
+        "chord": {
+          "1": {
+            "src": "./static/comparisons/videos/chord_04_cat_cushion_v1.mp4",
+            "poster": "./static/comparisons/posters/chord_04_cat_cushion_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "71fa66c4f0c3a52d593b911bfdf6907195f9e60264b431ab4ed35012b2dafec5"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/chord_04_cat_cushion_v2.mp4",
+            "poster": "./static/comparisons/posters/chord_04_cat_cushion_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "173697c0e963bcb9b87698711f4d263890ed6eb953ffe5a3be39cdb1cfe47264"
+          }
+        },
+        "animate-any-mesh": {
+          "1": {
+            "src": "./static/comparisons/videos/animate-any-mesh_04_cat_cushion_v1.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_04_cat_cushion_v1.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "1fd52ca8125fac0856a6dd9979d665d7557eba32d315474ed792aa8b9fe7143a"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/animate-any-mesh_04_cat_cushion_v2.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_04_cat_cushion_v2.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "2ed41208a187ed3c65dc436e013234fca54a8ed4bb78204ea8ee807e35449e4b"
+          }
+        },
+        "agent": {
+          "1": {
+            "src": "./static/comparisons/videos/agent_04_cat_cushion_v1.mp4",
+            "poster": "./static/comparisons/posters/agent_04_cat_cushion_v1.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "41aecac6cb5836039f323542c5d2562bd1717bd84a0a15921a3fa24871c8d051"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/agent_04_cat_cushion_v2.mp4",
+            "poster": "./static/comparisons/posters/agent_04_cat_cushion_v2.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "337ccecf0a7296cf04b8b5613d0c576992d454d50604fa781f51fee00d092d31"
+          }
+        },
+        "uniworld": {
+          "1": {
+            "src": "./static/comparisons/videos/uniworld_04_cat_cushion_v1.mp4",
+            "poster": "./static/comparisons/posters/uniworld_04_cat_cushion_v1.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "c9abf9353a4d86b70328dfa82b9ad2b2a5caf7e3f0f17c492c3f4ce377f7d03c"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/uniworld_04_cat_cushion_v2.mp4",
+            "poster": "./static/comparisons/posters/uniworld_04_cat_cushion_v2.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "1af9eae0ca9fd590ec3480a815888de4ff9ceccd260a2a1f14362881f2fcd8a6"
+          }
+        },
+        "flashchord": {
+          "1": {
+            "src": "./static/comparisons/videos/flashchord_04_cat_cushion_v1.mp4",
+            "poster": "./static/comparisons/posters/flashchord_04_cat_cushion_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "de141911ca05633410e44fb959d3cd7a683b0412d5c41133c965cd2014ee29c0"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/flashchord_04_cat_cushion_v2.mp4",
+            "poster": "./static/comparisons/posters/flashchord_04_cat_cushion_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "83048e844eaa2bee6c148195a9309bcf2ed4a0eff5c45ded6f9dd2c12b629128"
+          }
+        }
+      }
+    },
+    {
+      "id": "05_cowboy_horse",
+      "label": "Mounting a horse",
+      "prompt": "A cowboy mounts a horse.",
+      "views": [
+        1,
+        2
+      ],
+      "videos": {
+        "chord": {
+          "1": {
+            "src": "./static/comparisons/videos/chord_05_cowboy_horse_v1.mp4",
+            "poster": "./static/comparisons/posters/chord_05_cowboy_horse_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "7cea33f380d03f7c38b1532fb9569dea257cec8c445fb8422862a57d12b8fbb6"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/chord_05_cowboy_horse_v2.mp4",
+            "poster": "./static/comparisons/posters/chord_05_cowboy_horse_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "0a4db89a0155ade49f3a7813ace8a69848f9b47dbdcca525424a1a83f74df2d0"
+          }
+        },
+        "animate-any-mesh": {
+          "1": {
+            "src": "./static/comparisons/videos/animate-any-mesh_05_cowboy_horse_v1.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_05_cowboy_horse_v1.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "307bd35b3da1aa83340641de664635616aa6e20dcc353d37a3a74abb8fcbe8f7"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/animate-any-mesh_05_cowboy_horse_v2.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_05_cowboy_horse_v2.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "6243757d89a3c0ee937eb7640ac0a8309c6f69435aa8c0ccbf94d3fdbd9e180e"
+          }
+        },
+        "agent": {
+          "1": {
+            "src": "./static/comparisons/videos/agent_05_cowboy_horse_v1.mp4",
+            "poster": "./static/comparisons/posters/agent_05_cowboy_horse_v1.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "b80c00e0e5f320c625010327e0ab65ae3aa167058a0ae232af8c756930b936a0"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/agent_05_cowboy_horse_v2.mp4",
+            "poster": "./static/comparisons/posters/agent_05_cowboy_horse_v2.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "25520cde7b3fac49f3026a945452fd6d1b7b28ece3b37f94df65621529c7702c"
+          }
+        },
+        "uniworld": {
+          "1": {
+            "src": "./static/comparisons/videos/uniworld_05_cowboy_horse_v1.mp4",
+            "poster": "./static/comparisons/posters/uniworld_05_cowboy_horse_v1.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "9b923fba048310461fc7444379c4edef5e48f1cb998f06a1afedb0290ab233de"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/uniworld_05_cowboy_horse_v2.mp4",
+            "poster": "./static/comparisons/posters/uniworld_05_cowboy_horse_v2.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "20acdae0c28e78ca3e4b544cca180b2d6258f39a4157f25b53835977bde72d2b"
+          }
+        },
+        "flashchord": {
+          "1": {
+            "src": "./static/comparisons/videos/flashchord_05_cowboy_horse_v1.mp4",
+            "poster": "./static/comparisons/posters/flashchord_05_cowboy_horse_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "6d17ee3e87b7573ac87d973fa237a219e5609e836d65d67b184be925b32178db"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/flashchord_05_cowboy_horse_v2.mp4",
+            "poster": "./static/comparisons/posters/flashchord_05_cowboy_horse_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "82a57a17c44f8284176b503b5710357a9585514c136ff3b0fcefee0d7c20e546"
+          }
+        }
+      }
+    },
+    {
+      "id": "06_exercise_ball",
+      "label": "Exercise ball",
+      "prompt": "A man sits on an exercise ball and bounces.",
+      "views": [
+        1,
+        2
+      ],
+      "videos": {
+        "chord": {
+          "1": {
+            "src": "./static/comparisons/videos/chord_06_exercise_ball_v1.mp4",
+            "poster": "./static/comparisons/posters/chord_06_exercise_ball_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "d53956533d94968d73bf441afe6cab5be03e9d9152592602f9e4ff156323169e"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/chord_06_exercise_ball_v2.mp4",
+            "poster": "./static/comparisons/posters/chord_06_exercise_ball_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "9ad4274f02f891cfa69a56be425d0e02d090e56d241f13c6399517c0e64d7315"
+          }
+        },
+        "animate-any-mesh": {
+          "1": {
+            "src": "./static/comparisons/videos/animate-any-mesh_06_exercise_ball_v1.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_06_exercise_ball_v1.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "976067858726ef6c2b634337fc4888032acd46f1ba7e6e35c3822c8a185708da"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/animate-any-mesh_06_exercise_ball_v2.mp4",
+            "poster": "./static/comparisons/posters/animate-any-mesh_06_exercise_ball_v2.jpg",
+            "duration": 1.6,
+            "fps": "10/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "de063d6fb3d3e13eaae2d1f8ea6f571190ae4112a81df3ec7632f8ed32ac32a3"
+          }
+        },
+        "agent": {
+          "1": {
+            "src": "./static/comparisons/videos/agent_06_exercise_ball_v1.mp4",
+            "poster": "./static/comparisons/posters/agent_06_exercise_ball_v1.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "224ee5a71e3a9f645b69c52ea8c9ba16556c1ce60cb7b5df226679af78e6dd6b"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/agent_06_exercise_ball_v2.mp4",
+            "poster": "./static/comparisons/posters/agent_06_exercise_ball_v2.jpg",
+            "duration": 5.5,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "8a3c7f72be369e9a5e9f58c2da4bb79a1b1a15fbeb833fdd7e525ce9d6414e10"
+          }
+        },
+        "uniworld": {
+          "1": {
+            "src": "./static/comparisons/videos/uniworld_06_exercise_ball_v1.mp4",
+            "poster": "./static/comparisons/posters/uniworld_06_exercise_ball_v1.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "4e486860110e2155378cf9e670d3bce0485b35a82939e1536df7578a82ea0ba4"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/uniworld_06_exercise_ball_v2.mp4",
+            "poster": "./static/comparisons/posters/uniworld_06_exercise_ball_v2.jpg",
+            "duration": 2.541667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "3bafa03ce5fc98588e7cdafb5af112ce0e07e4429bf9203736928cd87eab13c3"
+          }
+        },
+        "flashchord": {
+          "1": {
+            "src": "./static/comparisons/videos/flashchord_06_exercise_ball_v1.mp4",
+            "poster": "./static/comparisons/posters/flashchord_06_exercise_ball_v1.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "51fc0e397e628f694c41501c7c8422c3674651e743625649b19877f36b02f884"
+          },
+          "2": {
+            "src": "./static/comparisons/videos/flashchord_06_exercise_ball_v2.mp4",
+            "poster": "./static/comparisons/posters/flashchord_06_exercise_ball_v2.jpg",
+            "duration": 4.041667,
+            "fps": "24/1",
+            "width": 720,
+            "height": 720,
+            "sha256": "d18a2f11b6f389e481a0236f3378b6b22f999c333f45cbc6f91df99a810b9b7b"
+          }
+        }
+      }
+    }
+  ]
+}

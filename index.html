@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="FlashCHORD generates motion for static 3D objects. ICLR 2027.">
+  <meta name="author" content="Yanzhe Lyu, Lvmin Zhang, Shangzhe Wu, Chen Geng, Jiajun Wu">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#05080c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FlashCHORD: Reusing and Reinforcing Distillation for Efficient 4D Scene Generation">
+  <meta property="og:description" content="ICLR 2027 · Yanzhe Lyu, Lvmin Zhang, Shangzhe Wu, Chen Geng, and Jiajun Wu">
+  <title>FlashCHORD: Reusing and Reinforcing Distillation for Efficient 4D Scene Generation</title>
+  <link rel="icon" href="./favicon.ico?v=stanford">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192x192.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=stanford">
+  <link rel="preload" href="./static/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./static/fonts/flash-display.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./static/css/template.css?v=release-8">
+  <link rel="stylesheet" href="./static/css/hero.css?v=release-6">
+  <link rel="stylesheet" href="./static/css/showcase.css?v=4">
+  <link rel="stylesheet" href="./static/css/method.css?v=9">
+  <link rel="stylesheet" href="./static/css/coloring.css?v=3">
+  <link rel="stylesheet" href="./static/css/comparisons.css?v=6">
+  <link rel="stylesheet" href="./static/css/gallery.css?v=3">
+  <script defer src="./static/js/hero.js?v=release-1"></script>
+  <script defer src="./static/js/showcase.js"></script>
+  <script defer src="./static/js/method.js?v=7"></script>
+  <script defer src="./static/js/coloring.js?v=3"></script>
+  <script defer src="./static/js/comparisons.js?v=6"></script>
+  <script defer src="./static/js/gallery.js?v=10"></script>
+</head>
+<body>
+  <main>
+    <div class="hero-section is-static">
+      <header class="hero-sticky teaser" id="top" aria-labelledby="project-title">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="./static/videos/flashchord-teaser-v8.jpg" aria-label="FlashCHORD teaser showing a cat exploring a kitchen">
+          <source src="./static/videos/flashchord-teaser-v8.mp4" type="video/mp4">
+        </video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1 id="project-title"><span>FlashCHORD:</span> Reusing and Reinforcing Distillation for Efficient 4D Scene Generation</h1>
+          <p class="conference">ICLR 2027</p>
+          <div class="hero-authors">
+            <a href="https://yanzhelyu.github.io/" target="_blank" rel="noopener noreferrer">Yanzhe Lyu<sup>1</sup></a>
+            <a href="https://lvminzhang.com/" target="_blank" rel="noopener noreferrer">Lvmin Zhang<sup>1</sup></a>
+            <a href="https://www.elliottwu.com/" target="_blank" rel="noopener noreferrer">Shangzhe Wu<sup>2</sup></a>
+            <a href="https://chen-geng.com/" target="_blank" rel="noopener noreferrer">Chen Geng<sup>1†</sup></a>
+            <a href="https://www.jiajunwu.com/" target="_blank" rel="noopener noreferrer">Jiajun Wu<sup>1†</sup></a>
+          </div>
+          <div class="hero-affiliations">
+            <span><sup>1</sup>Stanford University</span>
+            <span><sup>2</sup>University of Cambridge</span>
+          </div>
+          <div class="hero-actions">
+            <button class="hero-action is-primary" type="button" disabled title="Paper coming soon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/>
+              </svg>
+              Paper
+            </button>
+            <button class="hero-action" type="button" disabled title="Code coming soon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="m8 6-6 6 6 6m8-12 6 6-6 6"/>
+              </svg>
+              Code
+            </button>
+          </div>
+        </div>
+        <button type="button" class="scroll-cue" aria-label="Reveal the project title">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="video-toggle" aria-label="Pause teaser video">Pause video</button>
+      </header>
+    </div>
+    <section class="showcase" id="showcase" aria-label="Featured FlashCHORD demos">
+      <p class="showcase-intro">Given a collection of 3D objects and a text prompt, FlashCHORD efficiently generates corresponding <strong>4D scene motion</strong>.</p>
+      <div class="showcase-grid">
+        <video muted playsinline loop preload="none" src="./static/showcase/kick.mp4?v=snap-1" poster="./static/showcase/kick.jpg" aria-label="Side kick"></video>
+        <video muted playsinline loop preload="none" src="./static/showcase/horse.mp4?v=snap-1" poster="./static/showcase/horse.jpg" aria-label="Petting a horse"></video>
+        <video muted playsinline loop preload="none" src="./static/showcase/cat.mp4?v=snap-1" poster="./static/showcase/cat.jpg" aria-label="Cat under cushion"></video>
+        <video muted playsinline loop preload="none" src="./static/showcase/ladder.mp4?v=snap-1" poster="./static/showcase/ladder.jpg" aria-label="Rope ladder"></video>
+        <video muted playsinline loop preload="none" src="./static/showcase/rabbit.mp4?v=snap-1" poster="./static/showcase/rabbit.jpg" aria-label="Rabbit and snake"></video>
+        <video muted playsinline loop preload="none" src="./static/showcase/brick.mp4?v=snap-1" poster="./static/showcase/brick.jpg" aria-label="Brick and sponge"></video>
+      </div>
+      <div class="showcase-controls" hidden>
+        <button type="button" class="showcase-toggle" aria-label="Play featured demos">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
+            <path class="play" d="M5 2.5 17 10 5 17.5z"/>
+          </svg>
+        </button>
+        <button type="button" class="showcase-replay" aria-label="Replay featured demos">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <path d="M3 11a9 9 0 1 1 2.5 7.2M3 4v7h7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+    <section class="method-section" id="method" aria-labelledby="method-title">
+      <div class="method-inner">
+        <div class="section-heading method-heading">
+          <h2 id="method-title">Method</h2>
+          <button type="button" id="method-toggle" class="method-toggle" aria-label="Pause method animation" hidden>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
+              <path class="play" d="M5 2.5 17 10 5 17.5z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="method-intro">
+          <p>
+            <span>Distillation-based methods for 4D generation</span> <span>rely on repeated queries</span>
+            <span>to a pretrained video model,</span> <span>resulting in long runtimes.</span>
+          </p>
+          <p>
+            <span>FlashCHORD <strong>caches and reuses</strong></span>
+            <span>the model’s predictions</span> <span>across multiple optimization steps.</span>
+          </p>
+        </div>
+        <div class="method-panels">
+          <div class="method-panel" id="chord-method">
+            <canvas aria-hidden="true"></canvas>
+            <svg viewBox="0 0 1080 760" role="img" aria-labelledby="chord-summary">
+              <title id="chord-summary">Standard methods query the video teacher for every scene update, then discard the target. Example runtime: 12 hours.</title>
+              <defs>
+                <g id="teacher-icon">
+                  <rect x="-62.5" y="-61.5" width="125" height="123" rx="20" fill="#ffe6a9"/>
+                  <g fill="#fdbb43">
+                    <rect x="-48" y="-44" width="15" height="88" rx="8"/>
+                    <rect x="-21" y="-26" width="15" height="52" rx="8"/>
+                    <rect x="7" y="-26" width="15" height="52" rx="8"/>
+                    <rect x="34" y="-44" width="15" height="88" rx="8"/>
+                  </g>
+                </g>
+              </defs>
+              <text class="method-name" x="542" y="48">Standard methods</text>
+              <text class="method-subtitle" x="542" y="99">One update per teacher query</text>
+              <text x="135" y="441">4D scene</text>
+              <g class="method-steps">
+                <text data-step="render" transform="translate(325 251) rotate(-23.23)">Render &amp; encode</text>
+                <text data-step="latent" x="542" y="315">Latent</text>
+                <text data-step="noise" transform="translate(758 252) rotate(20.41)">Add noise</text>
+                <g data-step="model">
+                  <use href="#teacher-icon" x="949" y="350"/>
+                  <text x="949" y="441">Video teacher</text>
+                </g>
+                <text data-step="denoise" transform="translate(758 456) rotate(-24.3)">Denoise</text>
+                <text data-step="target" x="542" y="577">Pseudo target</text>
+                <text data-step="loss" x="556" y="373" text-anchor="start"><tspan font-style="italic">L</tspan>₂ Loss</text>
+                <text data-step="discard" x="542" y="577" fill="#bd3e49">Discard target</text>
+              </g>
+              <text class="method-time" x="542" y="705"><tspan>12</tspan> hours</text>
+            </svg>
+          </div>
+          <div class="method-panel" id="flash-method">
+            <canvas aria-hidden="true"></canvas>
+            <svg viewBox="840 0 1080 760" role="img" aria-labelledby="flash-summary">
+              <title id="flash-summary">FlashCHORD caches targets and replays them for multiple scene updates per teacher query. Runtime: 32 minutes.</title>
+              <text class="method-name" x="1376" y="48">FlashCHORD</text>
+              <text class="method-subtitle" x="1376" y="99">Multiple updates per teacher query</text>
+              <g class="method-steps">
+                <text data-step="render" transform="translate(1161 311) rotate(-44.01)">Render &amp; encode</text>
+                <text data-step="latent" x="1366" y="301">Latent</text>
+                <text data-step="noise" x="1585" y="184">Add noise</text>
+                <g data-step="model">
+                  <use href="#teacher-icon" x="1778" y="207"/>
+                  <text x="1778" y="301">Video teacher</text>
+                </g>
+                <text data-step="denoise" x="1764" y="346" text-anchor="end">Denoise</text>
+              </g>
+              <g data-step="track" transform="translate(0 352)">
+                <text data-step="scene" x="1016" y="143">4D scene</text>
+                <text data-step="replay" x="1226" y="-38">Replay</text>
+                <text data-step="cache" x="1591" y="143">Target cache</text>
+              </g>
+              <text class="method-time" x="1376" y="705"><tspan>32</tspan> minutes</text>
+            </svg>
+          </div>
+        </div>
+        <section id="coloring" aria-label="Distinguishing similar-looking parts">
+          <div class="method-heading">
+            <div class="method-intro">
+              <p>
+                <span>Similar appearances across scene regions</span>
+                <span>can make motion optimization ambiguous.</span>
+              </p>
+              <p>
+                <span>FlashCHORD <strong>assigns distinct colors</strong></span> <span>to scene regions</span>
+                <span>to avoid this ambiguity.</span>
+              </p>
+            </div>
+            <button type="button" class="method-toggle" aria-label="Pause coloring animation" hidden>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
+                <path class="play" d="M5 2.5 17 10 5 17.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="coloring-stage" role="img" aria-label="A cowboy mounts a horse. Standard methods move the right hand over the horse instead of the foot. FlashCHORD temporarily assigns distinct colors to body parts, then restores the original appearance while keeping the right leg’s motion.">
+            <div class="rider">
+              <h3>Standard methods</h3>
+              <div class="appearance">
+                <span>Original appearance</span>
+              </div>
+              <div class="rider-view">
+                <canvas></canvas>
+                <span class="hand">Right hand</span>
+                <span class="foot">Right foot</span>
+                <span class="detail">Right hand</span>
+              </div>
+            </div>
+            <div class="rider">
+              <h3>FlashCHORD</h3>
+              <div class="appearance">
+                <span>Original appearance</span>
+                <span>Temporary colors</span>
+                <span>Original appearance restored</span>
+              </div>
+              <div class="rider-view">
+                <canvas></canvas>
+                <span class="hand">Right hand</span>
+                <span class="foot">Right foot</span>
+                <span class="detail">Right foot</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-inner">
+        <div class="section-heading gallery-toolbar">
+          <h2 id="gallery-title">Demo gallery</h2>
+          <button type="button" id="gallery-toggle" disabled>Pause gallery</button>
+        </div>
+        <p class="gallery-status" id="gallery-status" role="status">Loading gallery…</p>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <noscript><p>Enable JavaScript to browse the demo gallery.</p></noscript>
+      </div>
+    </section>
+    <section class="comparisons-section" id="comparisons" aria-labelledby="comparisons-title">
+      <div class="comparison-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Side by side</p>
+          <h2 id="comparisons-title">Baseline comparisons</h2>
+          <p>Choose a scene to compare the methods.</p>
+        </div>
+        <div class="comparison-scenes" id="comparison-scenes" role="group" aria-label="Select a comparison scene"></div>
+        <p class="comparison-prompt" id="comparison-prompt" aria-live="polite"></p>
+        <div class="comparison-controls" aria-label="Comparison playback">
+          <button type="button" id="comparison-play" disabled>Pause all</button>
+          <button type="button" id="comparison-restart" disabled>Restart all</button>
+        </div>
+        <p class="comparison-status" id="comparison-status" role="status">Loading comparison scenes…</p>
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Method comparison table; scroll horizontally to see all methods">
+          <table class="comparison-table" id="comparison-table"><caption class="sr-only">Baseline comparison videos</caption><thead></thead><tbody></tbody></table>
+        </div>
+        <p class="comparison-hint">On smaller screens, swipe the table to see every method.</p>
+        <noscript><p>Enable JavaScript to select a scene and play the comparison videos.</p></noscript>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
