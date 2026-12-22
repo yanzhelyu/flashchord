@@ -14,8 +14,8 @@
 .comparison-scroll { overflow-x: auto; border: 1px solid #e1e5e9; border-radius: 14px; background: white; box-shadow: 0 4px 24px #152d4610; }
 .comparison-table { width: 100%; min-width: 1010px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 .comparison-table th, .comparison-table td { border: 0; padding: 10px; vertical-align: middle; text-align: center; }
-.comparison-table thead th { height: 70px; font-size: 13px; line-height: 1.4; font-weight: 650; color: #3f4b58; border-bottom: 1px solid #e8ebee; background: #f9fafb; }
-.comparison-table th:first-child { width: 66px; position: sticky; left: 0; z-index: 2; background: white; font-size: 12px; color: #75808c; }
+.comparison-table thead th { height: 70px; padding-inline: 6px; font-size: 1rem; line-height: 1.4; font-weight: 650; text-wrap: balance; color: #3f4b58; border-bottom: 1px solid #e8ebee; background: #f9fafb; }
+.comparison-table th:first-child { width: 5rem; position: sticky; left: 0; z-index: 2; background: white; font-size: 0.9375rem; white-space: nowrap; color: #596777; }
 .comparison-table .is-ours { background: #f0f7ff; }
 .comparison-table thead .is-ours { color: #0056c8; background: #eaf4ff; }
 .comparison-table tbody tr + tr td, .comparison-table tbody tr + tr th { border-top: 1px solid #edf0f3; }
