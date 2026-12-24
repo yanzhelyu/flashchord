@@ -21,6 +21,8 @@
   let visible = false;
   let advancing = !reduced.matches;
   let pinned = false;
+  let activePointer = null;
+  let resumeTimer;
   let ready = false;
   let frame;
   let generation = 0;
@@ -119,28 +121,52 @@
     video.addEventListener('error', loadError);
   }
 
+  // A scrub temporarily holds a playing timeline. An explicit pause or
+  // reduced-motion preference should never be undone by a delayed resume.
+  function holdCheckpoint() {
+    clearTimeout(resumeTimer);
+    if (!advancing) return;
+    advancing = false;
+    pinned = !reduced.matches;
+    sync();
+  }
+
+  function resumeAfterSeek() {
+    clearTimeout(resumeTimer);
+    if (!pinned || activePointer !== null) return;
+    resumeTimer = setTimeout(() => {
+      if (!ready || !pinned || reduced.matches) return;
+      pinned = false;
+      advancing = true;
+      sync();
+    }, 3000);
+  }
+
   // Move the thumb and the scene layout continuously. Only the baseline
   // movie has discrete checkpoints; seek it once when crossing a midpoint.
   function seek(position, dragging = false) {
     const i = Math.round(position);
     const changed = i !== index;
-    const wasPinned = pinned;
-    advancing = false;
-    pinned = !reduced.matches;
+    holdCheckpoint();
     showCheckpoint(i, position, dragging);
     if (changed || reduced.matches) {
       const phase = reduced.matches ? duration * 0.7 : flash.currentTime % duration;
       chord.currentTime = i * duration + phase;
       if (reduced.matches && Math.abs(flash.currentTime - phase) > 0.01) flash.currentTime = phase;
     }
-    if (!wasPinned) sync();
     field.paint();
+    resumeAfterSeek();
   }
 
   // A press on the rail emits input before the pointer moves. Ease that
   // jump like a keyboard selection, then follow actual dragging directly.
   let pressing = false;
-  slider.addEventListener('pointerdown', () => { pressing = true; });
+  slider.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || slider.disabled) return;
+    activePointer = event.pointerId;
+    pressing = true;
+    holdCheckpoint();
+  });
   slider.addEventListener('pointermove', () => { pressing = false; });
   slider.addEventListener('input', () => {
     if (pressing) {
@@ -157,7 +183,17 @@
     track.classList.remove('dragging');
     seek(Math.round(slider.valueAsNumber));
   }
-  for (const event of ['change', 'pointerup', 'pointercancel', 'blur']) slider.addEventListener(event, settle);
+  function release(event) {
+    if (activePointer === null || (event.pointerId != null && event.pointerId !== activePointer)) return;
+    activePointer = null;
+    settle();
+    resumeAfterSeek();
+  }
+  slider.addEventListener('change', settle);
+  slider.addEventListener('blur', release);
+  window.addEventListener('pointerup', release, true);
+  window.addEventListener('pointercancel', release, true);
+  window.addEventListener('blur', release);
   slider.addEventListener('keydown', event => {
     const step = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1,
       Home: -index, End: stops.length - 1 - index}[event.key];
@@ -167,11 +203,13 @@
     seek(Math.max(0, Math.min(stops.length - 1, index + step)));
   });
   toggle.addEventListener('click', () => {
+    clearTimeout(resumeTimer);
     advancing = !advancing;
     pinned = false;
     sync();
   });
   reduced.addEventListener('change', () => {
+    clearTimeout(resumeTimer);
     advancing = !reduced.matches;
     pinned = false;
     sync();
