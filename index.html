@@ -23,16 +23,18 @@
   <link rel="stylesheet" href="./static/css/template.css?v=release-8">
   <link rel="stylesheet" href="./static/css/hero.css?v=release-6">
   <link rel="stylesheet" href="./static/css/showcase.css?v=4">
-  <link rel="stylesheet" href="./static/css/method.css?v=9">
-  <link rel="stylesheet" href="./static/css/coloring.css?v=3">
+  <link rel="stylesheet" href="./static/css/method.css?v=11">
+  <link rel="stylesheet" href="./static/css/speed.css?v=10">
+  <link rel="stylesheet" href="./static/css/coloring.css?v=4">
   <link rel="stylesheet" href="./static/css/comparisons.css?v=8">
   <link rel="stylesheet" href="./static/css/gallery.css?v=3">
   <script defer src="./static/js/hero.js?v=release-1"></script>
   <script defer src="./static/js/showcase.js"></script>
   <script defer src="./static/js/method.js?v=7"></script>
+  <script defer src="./static/js/speed.js?v=9"></script>
   <script defer src="./static/js/coloring.js?v=3"></script>
   <script defer src="./static/js/comparisons.js?v=6"></script>
-  <script defer src="./static/js/gallery.js?v=10"></script>
+  <script defer src="./static/js/gallery.js?v=11"></script>
 </head>
 <body>
   <main>
@@ -104,7 +106,7 @@
     <section class="method-section" id="method" aria-labelledby="method-title">
       <div class="method-inner">
         <div class="section-heading method-heading">
-          <h2 id="method-title">Method</h2>
+          <h2 id="method-title">Efficient motion generation</h2>
           <button type="button" id="method-toggle" class="method-toggle" aria-label="Pause method animation" hidden>
             <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
               <path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
@@ -124,9 +126,10 @@
         </div>
         <div class="method-panels">
           <div class="method-panel" id="chord-method">
+            <h3 class="method-name">Baseline method</h3>
             <canvas aria-hidden="true"></canvas>
             <svg viewBox="0 0 1080 760" role="img" aria-labelledby="chord-summary">
-              <title id="chord-summary">Standard methods query the video teacher for every scene update, then discard the target. Example runtime: 12 hours.</title>
+              <title id="chord-summary">The baseline method queries the video teacher for every scene update, then discards the target. Example runtime: 12 hours.</title>
               <defs>
                 <g id="teacher-icon">
                   <rect x="-62.5" y="-61.5" width="125" height="123" rx="20" fill="#ffe6a9"/>
@@ -138,8 +141,7 @@
                   </g>
                 </g>
               </defs>
-              <text class="method-name" x="542" y="48">Standard methods</text>
-              <text class="method-subtitle" x="542" y="99">One update per teacher query</text>
+              <text class="method-subtitle" x="540" y="99">One update per teacher query</text>
               <text x="135" y="441">4D scene</text>
               <g class="method-steps">
                 <text data-step="render" transform="translate(325 251) rotate(-23.23)">Render &amp; encode</text>
@@ -154,15 +156,15 @@
                 <text data-step="loss" x="556" y="373" text-anchor="start"><tspan font-style="italic">L</tspan>₂ Loss</text>
                 <text data-step="discard" x="542" y="577" fill="#bd3e49">Discard target</text>
               </g>
-              <text class="method-time" x="542" y="705"><tspan>12</tspan> hours</text>
+              <text class="method-time" x="540" y="705"><tspan>12</tspan> hours</text>
             </svg>
           </div>
           <div class="method-panel" id="flash-method">
+            <h3 class="method-name">FlashCHORD</h3>
             <canvas aria-hidden="true"></canvas>
             <svg viewBox="840 0 1080 760" role="img" aria-labelledby="flash-summary">
               <title id="flash-summary">FlashCHORD caches targets and replays them for multiple scene updates per teacher query. Runtime: 32 minutes.</title>
-              <text class="method-name" x="1376" y="48">FlashCHORD</text>
-              <text class="method-subtitle" x="1376" y="99">Multiple updates per teacher query</text>
+              <text class="method-subtitle" x="1380" y="99">Multiple updates per teacher query</text>
               <g class="method-steps">
                 <text data-step="render" transform="translate(1161 311) rotate(-44.01)">Render &amp; encode</text>
                 <text data-step="latent" x="1366" y="301">Latent</text>
@@ -178,58 +180,99 @@
                 <text data-step="replay" x="1226" y="-38">Replay</text>
                 <text data-step="cache" x="1591" y="143">Target cache</text>
               </g>
-              <text class="method-time" x="1376" y="705"><tspan>32</tspan> minutes</text>
+              <text class="method-time" x="1380" y="705"><tspan>32</tspan> minutes</text>
             </svg>
           </div>
         </div>
-        <section id="coloring" aria-label="Distinguishing similar-looking parts">
-          <div class="method-heading">
-            <div class="method-intro">
-              <p>
-                <span>Similar appearances across scene regions</span>
-                <span>can make motion optimization ambiguous.</span>
-              </p>
-              <p>
-                <span>FlashCHORD <strong>assigns distinct colors</strong></span> <span>to scene regions</span>
-                <span>to avoid this ambiguity.</span>
-              </p>
+        <section id="speed" aria-labelledby="speed-title">
+          <h3 id="speed-title">24 times faster</h3>
+          <div class="speed-pair">
+            <div>
+              <h4 class="method-name">Baseline method</h4>
+              <p class="speed-count" id="baseline-count">Still optimizing 1 scene</p>
+              <video width="720" height="378" muted playsinline loop preload="none"
+                     src="./static/method/speed/chord.mp4?v=4" poster="./static/method/speed/rest.webp"
+                     aria-label="Baseline method: a cat burrows under the edge of a cushion"></video>
             </div>
-            <button type="button" class="method-toggle" aria-label="Pause coloring animation" hidden>
-              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <div>
+              <h4 class="method-name">FlashCHORD</h4>
+              <p class="speed-count" id="flash-count">Finished 1 scene</p>
+              <div class="speed-field">
+                <video width="720" height="378" muted playsinline loop preload="none"
+                       src="./static/method/speed/scenes.mp4?v=2" aria-hidden="true"></video>
+                <canvas role="img" aria-label="FlashCHORD: the cat lifts the cushion with its head"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="speed-controls">
+            <button class="speed-toggle" type="button" aria-label="Pause timeline" disabled>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
                 <path class="play" d="M5 2.5 17 10 5 17.5z"/>
               </svg>
             </button>
-          </div>
-          <div class="coloring-stage" role="img" aria-label="A cowboy mounts a horse. Standard methods move the right hand over the horse instead of the foot. FlashCHORD temporarily assigns distinct colors to body parts, then restores the original appearance while keeping the right leg’s motion.">
-            <div class="rider">
-              <h3>Standard methods</h3>
-              <div class="appearance">
-                <span>Original appearance</span>
-              </div>
-              <div class="rider-view">
-                <canvas></canvas>
-                <span class="hand">Right hand</span>
-                <span class="foot">Right foot</span>
-                <span class="detail">Right hand</span>
-              </div>
-            </div>
-            <div class="rider">
-              <h3>FlashCHORD</h3>
-              <div class="appearance">
-                <span>Original appearance</span>
-                <span>Temporary colors</span>
-                <span>Original appearance restored</span>
-              </div>
-              <div class="rider-view">
-                <canvas></canvas>
-                <span class="hand">Right hand</span>
-                <span class="foot">Right foot</span>
-                <span class="detail">Right foot</span>
+            <div class="speed-track">
+              <div class="speed-rail" aria-hidden="true"><i></i></div>
+              <input id="speed-slider" type="range" min="0" max="4" step="any" value="0"
+                     aria-label="Baseline method optimization time" aria-valuetext="30 minutes" disabled>
+              <div class="speed-stops" aria-hidden="true">
+                <span class="current">30 min</span><span>1 h</span><span>2 h</span><span>8 h</span><span>Final</span>
               </div>
             </div>
           </div>
+          <p class="speed-status" role="status" hidden></p>
         </section>
+      </div>
+    </section>
+    <section class="method-section" id="coloring" aria-labelledby="coloring-title">
+      <div class="method-inner">
+        <div class="section-heading method-heading">
+          <h2 id="coloring-title">Robust motion generation</h2>
+          <button type="button" class="method-toggle" aria-label="Pause coloring animation" hidden>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/>
+              <path class="play" d="M5 2.5 17 10 5 17.5z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="method-intro">
+          <p>
+            <span>Similar appearances across scene regions</span>
+            <span>can make motion optimization ambiguous.</span>
+          </p>
+          <p>
+            <span>FlashCHORD <strong>assigns distinct colors</strong></span> <span>to scene regions</span>
+            <span>to avoid this ambiguity.</span>
+          </p>
+        </div>
+        <div class="coloring-stage" role="img" aria-label="A cowboy mounts a horse. The baseline method moves the right hand over the horse instead of the foot. FlashCHORD temporarily assigns distinct colors to body parts, then restores the original appearance while keeping the right leg’s motion.">
+          <div class="rider">
+            <h3>Baseline method</h3>
+            <div class="appearance">
+              <span>Original appearance</span>
+            </div>
+            <div class="rider-view">
+              <canvas></canvas>
+              <span class="hand">Right hand</span>
+              <span class="foot">Right foot</span>
+              <span class="detail">Right hand</span>
+            </div>
+          </div>
+          <div class="rider">
+            <h3>FlashCHORD</h3>
+            <div class="appearance">
+              <span>Original appearance</span>
+              <span>Temporary colors</span>
+              <span>Original appearance restored</span>
+            </div>
+            <div class="rider-view">
+              <canvas></canvas>
+              <span class="hand">Right hand</span>
+              <span class="foot">Right foot</span>
+              <span class="detail">Right foot</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">

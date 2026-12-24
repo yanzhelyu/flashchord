@@ -88,7 +88,7 @@
   reduced.addEventListener('change', () => {
     if (reduced.matches) { for (const state of states) { state.wantPlay=false; sync(state); } globalLabel(); }
   });
-  fetch('./static/gallery/index.json?v=8').then(response => {
+  fetch('./static/gallery/index.json?v=9').then(response => {
     if (!response.ok) throw new Error('Missing gallery data'); return response.json();
   }).then(data => {
     for (const entry of data.clips) {

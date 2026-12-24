@@ -4,7 +4,12 @@
   border-bottom: 1px solid var(--border-default);
 }
 .method-inner { width: var(--feature-width); margin: auto; }
-.method-heading { position: relative; max-width: none; margin-bottom: 1rem; }
+.method-heading {
+  position: relative;
+  max-width: none;
+  margin-bottom: 1rem;
+  padding-inline: min(3.25rem, 15vw);
+}
 .method-intro {
   text-align: center;
   color: var(--text-secondary);
@@ -62,7 +67,16 @@
   text-anchor: middle;
   dominant-baseline: central;
 }
-.method-name { font-family: var(--font-display); font-size: 53px; font-weight: 520; letter-spacing: 0; }
+.method-name {
+  margin: 0;
+  text-align: center;
+  font: 520 clamp(1.25rem, 2.42vw, 1.875rem)/1 var(--font-display);
+}
+.method-panel .method-name {
+  position: absolute;
+  inset: calc(48 / 760 * 100%) 0 auto;
+  transform: translateY(-50%);
+}
 .method-subtitle { font-size: 31px; fill: var(--text-secondary); }
 .method-time { font-size: 45px; }
 .method-time tspan { font-weight: 700; }
@@ -71,11 +85,11 @@
 @media (max-width: 960px) {
   .method-panels { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .method-inner { max-width: 43rem; }
+  .method-name { font-size: clamp(1.125rem, 5.4vw, 1.875rem); }
 }
 @container (max-width: 560px) {
   .method-panel svg { font-size: 33px; }
   .method-subtitle { font-size: 36px; }
-  .method-name { font-size: 58px; }
   .method-time { font-size: 48px; }
   .method-panel [data-step="render"] { font-size: 29px; }
 }

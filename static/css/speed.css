@@ -1,0 +1,168 @@
+#speed {
+  padding-top: clamp(1rem, 2vw, 1.75rem);
+  text-align: center;
+}
+#speed-title {
+  font: 650 clamp(1.375rem, 2.2vw, 1.875rem)/1.15 var(--font-sans);
+  color: var(--accent-strong);
+  margin: 0 auto clamp(1.25rem, 2vw, 1.75rem);
+}
+.speed-pair {
+  --scene-width: clamp(70%, 16rem, 90%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  line-height: 1.3;
+}
+.speed-count {
+  margin: .3em 0 .55em;
+  font-size: clamp(.84rem, 1.38vw, 1.15rem);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+#flash-count, .speed-count.done { color: var(--accent-strong); font-weight: 500; }
+.speed-pair video {
+  width: var(--scene-width);
+  height: auto;
+  margin-inline: auto;
+  background: white;
+}
+.speed-field {
+  position: relative;
+  background: url('../method/speed/rest.webp') center / var(--scene-width) auto no-repeat;
+}
+.speed-field video { aspect-ratio: 720 / 378; opacity: 0; }
+.speed-field canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.speed-controls {
+  --button-size: 2.75rem;
+  --track-color: #d6dfe9;
+  --ink: var(--accent-deep);
+  margin: clamp(.6rem, 1.6vw, 1.1rem) auto 0;
+  width: min(95%, 56rem);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.speed-toggle {
+  width: var(--button-size);
+  height: var(--button-size);
+  flex: none;
+  border: 1px solid #dce1e7;
+  border-radius: 50%;
+  background: white;
+  color: #45515f;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.speed-toggle:enabled:is(:hover, :focus-visible) {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+.speed-toggle .play, .speed-toggle.paused .pause { display: none; }
+.speed-toggle.paused .play { display: block; }
+.speed-toggle:disabled { opacity: .5; cursor: wait; }
+.speed-track {
+  --inset: 2rem;
+  --pos: 0%;
+  --line: calc(var(--button-size) * .5);
+  position: relative;
+  flex: 1;
+  margin-inline: var(--inset);
+  min-width: 0;
+  height: calc(var(--line) + 2.6rem);
+}
+.speed-rail {
+  position: absolute;
+  top: calc(var(--line) - 2px);
+  width: 100%;
+  height: 4px;
+  background: var(--track-color);
+}
+.speed-rail i {
+  display: block;
+  position: relative;
+  background: var(--ink);
+  height: 100%;
+  width: var(--pos);
+  transition: width .45s cubic-bezier(.3,0,.2,1);
+}
+.speed-track.dragging .speed-rail i { transition: none; }
+.speed-rail i::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--ink);
+  pointer-events: none;
+}
+.speed-stops {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--text-secondary);
+  font-size: clamp(.95rem, 1.48vw, 1.15rem);
+  line-height: 1.2;
+}
+.speed-stops span {
+  flex: 0 0 0;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+  justify-content: center;
+  padding-top: calc(var(--line) + .95rem);
+}
+.speed-stops span::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--line) - 5px);
+  width: 10px;
+  height: 10px;
+  background: var(--track-color);
+  border-radius: 50%;
+}
+.speed-stops .past::before { background: var(--ink); }
+.speed-stops .current { color: var(--accent-strong); font-weight: 600; }
+#speed-slider {
+  opacity: 0;
+  position: absolute;
+  z-index: 1;
+  inset: 0 -10px;
+  margin: 0;
+  height: 100%;
+  width: calc(100% + 20px);
+  cursor: grab;
+  touch-action: pan-y;
+  appearance: none;
+}
+#speed-slider::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; }
+#speed-slider::-moz-range-thumb { width: 20px; height: 20px; border: none; }
+#speed-slider:active { cursor: grabbing; }
+.speed-track:has(#speed-slider:focus-visible) .speed-rail i::after {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 7px;
+}
+.speed-status {
+  margin: .9rem auto 0;
+  color: var(--text-secondary);
+  font-size: clamp(.875rem, 1.25vw, 1rem);
+  text-wrap: balance;
+}
+@media (max-width: 640px) {
+  .speed-controls { width: 100%; gap: 0; --button-size: 2.5rem; }
+  .speed-track { --inset: 1.25rem; margin-left: 1.7rem; }
+  .speed-stops { font-size: clamp(.76rem, 3.35vw, .95rem); }
+  .speed-pair { margin-inline: -.6rem; }
+}
